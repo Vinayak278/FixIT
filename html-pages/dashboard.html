@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FixIT User Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d121b] dark:text-white">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-[#e7ebf3] dark:border-[#2a3447] bg-white dark:bg-[#161d2b] flex flex-col fixed h-full">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">handyman</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-[#0d121b] dark:text-white text-lg font-bold leading-none tracking-tight">FixIT</h1>
+<p class="text-[#4c669a] text-xs font-medium">User Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="#">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#4c669a] hover:bg-background-light dark:hover:bg-[#2a3447] transition-colors" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span class="text-sm font-semibold">My Bookings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#4c669a] hover:bg-background-light dark:hover:bg-[#2a3447] transition-colors relative" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-sm font-semibold">Messages</span>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 w-2 h-2 bg-red-500 rounded-full"></span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#4c669a] hover:bg-background-light dark:hover:bg-[#2a3447] transition-colors" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="text-sm font-semibold">Wallet</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-[#4c669a] hover:bg-background-light dark:hover:bg-[#2a3447] transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-sm font-semibold">Profile</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<button class="w-full flex items-center justify-center gap-2 bg-primary text-white text-sm font-bold h-11 rounded-lg hover:bg-blue-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>Book Service</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- Header -->
+<header class="h-16 border-b border-[#e7ebf3] dark:border-[#2a3447] bg-white dark:bg-[#161d2b] flex items-center justify-between px-8 sticky top-0 z-10">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#4c669a] text-xl">search</span>
+<input class="w-full bg-background-light dark:bg-[#2a3447] border-none rounded-lg pl-10 pr-4 h-10 text-sm focus:ring-1 focus:ring-primary" placeholder="Search for pro repairs or history..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-[#4c669a] hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-red-500 border-2 border-white dark:border-[#161d2b] rounded-full"></span>
+</button>
+<div class="h-8 w-px bg-[#e7ebf3] dark:border-[#2a3447]"></div>
+<div class="flex items-center gap-3">
+<p class="text-sm font-bold text-[#0d121b] dark:text-white">Alex Johnson</p>
+<div class="size-9 rounded-full bg-cover bg-center ring-2 ring-primary/20" data-alt="Portrait of Alex Johnson, male user profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBIS2FbrrcodL4OSLDU9cG3FNaUI-63n1K5Wk4MuCcQS0prX23Jab6lA9ugWn44ll2s8F00GIQQfh_nMIO9PJTRd1pP3hg1jnAJ0v69VFLPOwkL9mHCtWkU8oj7hLfDlsRERKnwAYpvPiZZ_cVne4aN0xuCMh_HaOTMHaao8z8hZbzk1_u_uqkAuuKwCy1Xdnej3CaGgBak_eTRBHYDSCZIaXlAa3hnAwv7PI9fTypS2SUmW_86bMnnHkDbfGqRQhm3GvUdB57d1PU")'></div>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- Welcome Section -->
+<div class="flex flex-col gap-1">
+<h2 class="text-3xl font-black tracking-tight text-[#0d121b] dark:text-white">Welcome back, Alex</h2>
+<p class="text-[#4c669a] text-base font-normal">Manage your household repairs and appliance lifecycle in one place.</p>
+</div>
+<!-- Status Tracker Widget -->
+<div class="bg-white dark:bg-[#161d2b] p-6 rounded-xl border border-[#e7ebf3] dark:border-[#2a3447] shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+                            Current Service Status
+                        </h3>
+<span class="text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full">In Progress</span>
+</div>
+<div class="relative mb-8">
+<div class="absolute top-1/2 left-0 w-full h-1 bg-[#cfd7e7] dark:bg-[#2a3447] -translate-y-1/2"></div>
+<div class="absolute top-1/2 left-0 w-2/3 h-1 bg-primary -translate-y-1/2"></div>
+<div class="relative flex justify-between">
+<div class="flex flex-col items-center gap-2">
+<div class="size-8 rounded-full bg-primary flex items-center justify-center text-white z-10 shadow-lg">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<span class="text-xs font-bold text-[#0d121b] dark:text-white">Confirmed</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="size-8 rounded-full bg-primary flex items-center justify-center text-white z-10 shadow-lg">
+<span class="material-symbols-outlined text-sm">check</span>
+</div>
+<span class="text-xs font-bold text-[#0d121b] dark:text-white">Pro En Route</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="size-8 rounded-full bg-primary flex items-center justify-center text-white z-10 shadow-lg ring-4 ring-white dark:ring-[#161d2b]">
+<span class="material-symbols-outlined text-sm">construction</span>
+</div>
+<span class="text-xs font-bold text-[#0d121b] dark:text-white">In Progress</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="size-8 rounded-full bg-[#cfd7e7] dark:bg-[#2a3447] flex items-center justify-center text-[#4c669a] z-10">
+<span class="material-symbols-outlined text-sm">done_all</span>
+</div>
+<span class="text-xs font-bold text-[#4c669a]">Completed</span>
+</div>
+</div>
+</div>
+<div class="bg-background-light dark:bg-background-dark/50 p-4 rounded-lg flex items-center gap-4">
+<div class="size-12 rounded-lg bg-cover bg-center" data-alt="Repair technician working on electronic parts" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuACtSjlvtIZMKX2nfgpfWfO73Kb5WQKFhT7ADZuXiFdRN-qM1GnIC0XgeuMDn-MkhO93YrN9A6kaQh8Ra9SV_8IazV03_yworHR1yTcUJ_fKhR5LDUY6XzuJ1wpT-Xl7PJ-8Us2DDz938rkzTg1VjNjQe4-A5QXZuUH58GWIscljHR2htfEiHxRbUSFFAgVnVCjZYR5pcNvIL5Sz6Zqe9ng2H76i5fFPE2vxGnYoY_LPW_OTuglbsKpbKms2spFGAM736yVosuQ7MI")'></div>
+<div>
+<p class="text-sm font-bold">Dishwasher Repair • Pro: David Miller</p>
+<p class="text-xs text-[#4c669a]">Estimated completion: 2:45 PM today</p>
+</div>
+<button class="ml-auto flex items-center gap-2 text-primary text-sm font-bold hover:underline">
+<span class="material-symbols-outlined text-lg">chat</span>
+                            Message Pro
+                        </button>
+</div>
+</div>
+<!-- Grid Layout for Widgets -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Upcoming Bookings (2/3 width) -->
+<div class="lg:col-span-2 space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold">Upcoming Bookings</h3>
+<button class="text-sm text-primary font-bold hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Booking Card 1 -->
+<div class="bg-white dark:bg-[#161d2b] border border-[#e7ebf3] dark:border-[#2a3447] rounded-xl p-5 flex items-center gap-5 hover:shadow-md transition-shadow">
+<div class="flex flex-col items-center justify-center bg-primary/5 dark:bg-primary/10 rounded-lg size-16 shrink-0">
+<span class="text-xs font-bold text-primary uppercase">Oct</span>
+<span class="text-2xl font-black text-primary leading-none">24</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-1">
+<h4 class="font-bold text-[#0d121b] dark:text-white">AC Annual Maintenance</h4>
+<span class="text-[10px] bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 px-2 py-0.5 rounded uppercase font-bold">Sustainable Disposal</span>
+</div>
+<p class="text-sm text-[#4c669a]">Scheduled for 10:00 AM • Smart Home Expert</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-10 rounded-full border-2 border-white dark:border-[#2a3447] shadow-sm bg-cover bg-center" data-alt="Portrait of a smiling service technician" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCllT0WHdeoDKIvmQOMYEKHogNN4e6yw6c_5YrvnkAE44_ZmDJSfXCS0UcvNrFWI7Z-DD_ZYhIvDX2O_USaTVH4rowmqlfxHluemsJ7tiFlD2IXjyzcizt50fvQUSNLHJSRl1vb8eNCXBtx4t3Md315ZrN-Yj5fazsF1sF0YjQoamJvwa0XYMxyH5lgMSv-_pog8mG6mydJBsQDFZzDcY3yRIx6xWfNhYBmkmT8p-BsTGwywPOGIkPanX93P0fhMlk5Jlpxk4ezm4k")'></div>
+<div class="text-right">
+<p class="text-sm font-bold">Marcus R.</p>
+<div class="flex items-center justify-end text-yellow-500 text-xs">
+<span class="material-symbols-outlined text-[14px] fill-1">star</span>
+<span class="font-bold ml-1">4.9</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Booking Card 2 -->
+<div class="bg-white dark:bg-[#161d2b] border border-[#e7ebf3] dark:border-[#2a3447] rounded-xl p-5 flex items-center gap-5 hover:shadow-md transition-shadow opacity-80">
+<div class="flex flex-col items-center justify-center bg-[#f0f2f5] dark:bg-[#2a3447] rounded-lg size-16 shrink-0">
+<span class="text-xs font-bold text-[#4c669a] uppercase">Nov</span>
+<span class="text-2xl font-black text-[#4c669a] leading-none">02</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-[#0d121b] dark:text-white mb-1">Kitchen Plumbing Check</h4>
+<p class="text-sm text-[#4c669a]">Scheduled for 1:00 PM • Verified Master Plumber</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="size-10 rounded-full border-2 border-white dark:border-[#2a3447] shadow-sm bg-cover bg-center" data-alt="Portrait of a male plumber in work uniform" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCv_noRDUX2JRHJtFAKGOJf31DFa12sP26s-cHVPlMf9d0dIXVm5rmUbi95rXhkCqA5m28Ez0Tl4xoQlkWtI1i18_CJbBHfgVUxfK9ds7WaoZQxW3sCD65xMcRgcDsIqtLwBDtOGPzQD5qzUiFXBMvsJWa7h7a60NB9L-g9oXijviq99YTtKdDjKPs1yUCqAh1do7HC0xf0KKaFLfPsyueFQe5fc_MT-DealDc-swg4oe3IdgXT7RLg5Ku481Pwi3-aQhfwz-k-Wo4")'></div>
+<div class="text-right">
+<p class="text-sm font-bold">Liam S.</p>
+<div class="flex items-center justify-end text-yellow-500 text-xs">
+<span class="material-symbols-outlined text-[14px] fill-1">star</span>
+<span class="font-bold ml-1">4.7</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Notifications (1/3 width) -->
+<div class="space-y-6">
+<h3 class="text-xl font-bold">Notifications</h3>
+<div class="bg-white dark:bg-[#161d2b] border border-[#e7ebf3] dark:border-[#2a3447] rounded-xl overflow-hidden shadow-sm">
+<div class="divide-y divide-[#e7ebf3] dark:divide-[#2a3447]">
+<div class="p-4 flex gap-3 hover:bg-background-light/50 dark:hover:bg-background-dark/30 transition-colors">
+<div class="size-10 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="text-sm font-bold">Invoice available</p>
+<p class="text-xs text-[#4c669a] line-clamp-2">Your invoice for the Microwave repair is ready to download.</p>
+<span class="text-[10px] text-[#4c669a] mt-1 block">2 hours ago</span>
+</div>
+</div>
+<div class="p-4 flex gap-3 hover:bg-background-light/50 dark:hover:bg-background-dark/30 transition-colors">
+<div class="size-10 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center text-green-600 shrink-0">
+<span class="material-symbols-outlined">eco</span>
+</div>
+<div>
+<p class="text-sm font-bold">Recycling Bonus</p>
+<p class="text-xs text-[#4c669a] line-clamp-2">You earned 50 FixPoints for choosing sustainable disposal.</p>
+<span class="text-[10px] text-[#4c669a] mt-1 block">Yesterday</span>
+</div>
+</div>
+<div class="p-4 flex gap-3 hover:bg-background-light/50 dark:hover:bg-background-dark/30 transition-colors">
+<div class="size-10 rounded-full bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 shrink-0">
+<span class="material-symbols-outlined">campaign</span>
+</div>
+<div>
+<p class="text-sm font-bold">Maintenance Alert</p>
+<p class="text-xs text-[#4c669a] line-clamp-2">Time to check your water filtration system (6 months).</p>
+<span class="text-[10px] text-[#4c669a] mt-1 block">3 days ago</span>
+</div>
+</div>
+</div>
+<button class="w-full py-3 bg-background-light/30 dark:bg-[#1e2736] text-xs font-bold text-primary hover:bg-primary hover:text-white transition-all uppercase tracking-widest border-t border-[#e7ebf3] dark:border-[#2a3447]">
+                                Mark all as read
+                            </button>
+</div>
+</div>
+</div>
+<!-- Booking History Table -->
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<h3 class="text-xl font-bold">Booking History</h3>
+<div class="flex items-center gap-2">
+<span class="text-sm text-[#4c669a]">Filter:</span>
+<select class="bg-white dark:bg-[#161d2b] border border-[#e7ebf3] dark:border-[#2a3447] text-xs font-bold rounded-lg px-2 py-1 focus:ring-1 focus:ring-primary outline-none">
+<option>All Statuses</option>
+<option>Completed</option>
+<option>Canceled</option>
+</select>
+</div>
+</div>
+<div class="bg-white dark:bg-[#161d2b] border border-[#e7ebf3] dark:border-[#2a3447] rounded-xl overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead class="bg-background-light dark:bg-[#1e2736]">
+<tr>
+<th class="px-6 py-4 text-xs font-black uppercase tracking-wider text-[#4c669a]">Service Detail</th>
+<th class="px-6 py-4 text-xs font-black uppercase tracking-wider text-[#4c669a]">Date &amp; Time</th>
+<th class="px-6 py-4 text-xs font-black uppercase tracking-wider text-[#4c669a]">Professional</th>
+<th class="px-6 py-4 text-xs font-black uppercase tracking-wider text-[#4c669a]">Amount</th>
+<th class="px-6 py-4 text-xs font-black uppercase tracking-wider text-[#4c669a]">Status</th>
+<th class="px-6 py-4 text-xs font-black uppercase tracking-wider text-[#4c669a]">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e7ebf3] dark:divide-[#2a3447]">
+<tr class="hover:bg-background-light/50 dark:hover:bg-background-dark/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-bold">Smart Lock Installation</p>
+<p class="text-[10px] text-[#4c669a]">Order ID: #FX-9821</p>
+</td>
+<td class="px-6 py-4 text-sm">Sep 15, 2023 • 2:00 PM</td>
+<td class="px-6 py-4 text-sm font-medium">Jason Statham</td>
+<td class="px-6 py-4 text-sm font-bold">$120.00</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-black uppercase px-2 py-1 rounded bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Completed</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:text-blue-700">
+<span class="material-symbols-outlined">receipt_long</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-background-light/50 dark:hover:bg-background-dark/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-bold">Refrigerator Repair</p>
+<p class="text-[10px] text-[#4c669a]">Order ID: #FX-8712</p>
+</td>
+<td class="px-6 py-4 text-sm">Aug 28, 2023 • 9:00 AM</td>
+<td class="px-6 py-4 text-sm font-medium">Sarah Connor</td>
+<td class="px-6 py-4 text-sm font-bold">$245.50</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-black uppercase px-2 py-1 rounded bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Completed</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:text-blue-700">
+<span class="material-symbols-outlined">receipt_long</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-background-light/50 dark:hover:bg-background-dark/30 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-bold">Washing Machine Checkup</p>
+<p class="text-[10px] text-[#4c669a]">Order ID: #FX-7611</p>
+</td>
+<td class="px-6 py-4 text-sm">Aug 12, 2023 • 4:30 PM</td>
+<td class="px-6 py-4 text-sm font-medium">David Miller</td>
+<td class="px-6 py-4 text-sm font-bold">$0.00</td>
+<td class="px-6 py-4">
+<span class="text-[10px] font-black uppercase px-2 py-1 rounded bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-400">Canceled</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:text-blue-700">
+<span class="material-symbols-outlined">info</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

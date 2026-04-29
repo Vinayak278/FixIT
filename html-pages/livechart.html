@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FixIT Live Chat Support UI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                        "success-green": "#10b981",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .typing-dot {
+            width: 4px;
+            height: 4px;
+            background-color: #4c669a;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 2px;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e7ebf3;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen flex items-center justify-center p-4">
+<!-- Main Chat Window Container -->
+<div class="relative w-full max-w-[440px] h-[700px] bg-white dark:bg-[#1a212d] shadow-2xl rounded-xl flex flex-col overflow-hidden border border-gray-200 dark:border-gray-800">
+<!-- TopNavBar Component / Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7ebf3] dark:border-b-gray-800 px-6 py-4 bg-white dark:bg-[#1a212d] sticky top-0 z-10">
+<div class="flex items-center gap-3 text-[#0d121b] dark:text-white">
+<div class="size-10 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">support_agent</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1">
+<h2 class="text-[#0d121b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">FixIT Support</h2>
+<span class="material-symbols-outlined text-success-green text-[18px] fill-current">verified</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 bg-success-green rounded-full"></span>
+<span class="text-xs text-gray-500 dark:text-gray-400 font-medium">Online • AI &amp; Live Support</span>
+</div>
+</div>
+</div>
+<div class="flex gap-1">
+<button class="flex items-center justify-center rounded-lg h-10 w-10 hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-500 transition-colors">
+<span class="material-symbols-outlined">minimize</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20 text-gray-500 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</header>
+<!-- Message History Area -->
+<div class="flex-1 overflow-y-auto p-4 custom-scrollbar space-y-4">
+<!-- MetaText: Date/Time -->
+<div class="flex flex-col items-center">
+<p class="text-[#4c669a] dark:text-gray-500 text-xs font-medium pb-3 pt-1 px-4">TODAY</p>
+</div>
+<!-- SingleMessage: Agent -->
+<div class="flex items-end gap-3 p-1">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-8 shrink-0 bg-primary/20 flex items-center justify-center" data-alt="FixIT Brand Avatar">
+<span class="material-symbols-outlined text-primary text-sm">smart_toy</span>
+</div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<p class="text-[#4c669a] dark:text-gray-400 text-[11px] font-semibold leading-normal ml-1">FixIT Assistant</p>
+<div class="text-[15px] font-normal leading-relaxed flex max-w-[85%] rounded-xl rounded-bl-none px-4 py-3 bg-[#f0f2f5] dark:bg-gray-800 text-[#0d121b] dark:text-gray-200">
+                        Hi there! I'm your FixIT assistant. How can I help you with your household repairs or appliance status today?
+                    </div>
+<p class="text-[#4c669a] dark:text-gray-500 text-[10px] mt-1 ml-1">10:30 AM</p>
+</div>
+</div>
+<!-- SingleMessage: User -->
+<div class="flex items-end gap-3 p-1 justify-end">
+<div class="flex flex-1 flex-col gap-1 items-end">
+<p class="text-[#4c669a] dark:text-gray-400 text-[11px] font-semibold leading-normal mr-1">You</p>
+<div class="text-[15px] font-normal leading-relaxed flex max-w-[85%] rounded-xl rounded-br-none px-4 py-3 bg-primary text-white shadow-md">
+                        I need to check my booking status for the washing machine repair.
+                    </div>
+<p class="text-[#4c669a] dark:text-gray-500 text-[10px] mt-1 mr-1">10:31 AM</p>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-8 shrink-0" data-alt="User profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAY32OLZn2ELGraQJak_fbvgCtbgvYHzd3tsFv94oZqSEZvEyrDMOzS-W7ip9Kp_Rm2BDRKVoyira7CH8LWcBIMWd2OBDE6IPfUbxV-oM-nEsH5Z34TVHjUQ7cofW_ZaJ0M1NZqzSsSYgkgp-amopiJo9i0K56SBjhTlGYJ_L5bUyLBGOUd5EuGxAB-JixA9LJ_MTI3KhVJZ3GQhFAA3mtgIpVnMhN3mqohOS7Utxa1s5NVYPGQkf71ZJe1VErDAnTmYoTYL7NUFQc");'></div>
+</div>
+<!-- SingleMessage: Agent Typing / Response -->
+<div class="flex items-end gap-3 p-1">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-8 shrink-0 bg-primary/20 flex items-center justify-center" data-alt="FixIT Brand Avatar">
+<span class="material-symbols-outlined text-primary text-sm">smart_toy</span>
+</div>
+<div class="flex flex-1 flex-col gap-1 items-start">
+<div class="text-[15px] font-normal leading-relaxed flex max-w-[85%] rounded-xl rounded-bl-none px-4 py-3 bg-[#f0f2f5] dark:bg-gray-800 text-[#0d121b] dark:text-gray-200">
+                        Searching for your active bookings... I found one for a "Samsung EcoBubble" scheduled for tomorrow. Would you like the details?
+                    </div>
+<p class="text-[#4c669a] dark:text-gray-500 text-[10px] mt-1 ml-1">10:32 AM</p>
+</div>
+</div>
+<!-- Typing Indicator -->
+<div class="flex items-center gap-2 px-1 py-2 opacity-80">
+<div class="size-6 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-gray-400 text-xs">edit</span>
+</div>
+<div class="bg-[#f0f2f5] dark:bg-gray-800 px-3 py-2 rounded-full flex items-center">
+<span class="text-xs text-[#4c669a] dark:text-gray-400 font-medium mr-2">Agent is typing</span>
+<span class="typing-dot animate-bounce" style="animation-delay: 0s"></span>
+<span class="typing-dot animate-bounce" style="animation-delay: 0.2s"></span>
+<span class="typing-dot animate-bounce" style="animation-delay: 0.4s"></span>
+</div>
+</div>
+</div>
+<!-- Bottom UI: Quick Actions & Input -->
+<div class="bg-white dark:bg-[#1a212d] border-t border-gray-100 dark:border-gray-800 p-4 space-y-4">
+<!-- Quick Reply Chips -->
+<div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+<button class="whitespace-nowrap px-4 py-2 bg-primary/10 text-primary border border-primary/20 rounded-full text-xs font-bold hover:bg-primary/20 transition-colors">
+                    Check booking status
+                </button>
+<button class="whitespace-nowrap px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-transparent rounded-full text-xs font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    Report an issue
+                </button>
+<button class="whitespace-nowrap px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-transparent rounded-full text-xs font-bold hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    Warranty info
+                </button>
+</div>
+<!-- Chat Input Bar -->
+<div class="flex items-center gap-2 bg-[#f6f6f8] dark:bg-gray-900 rounded-xl p-2 focus-within:ring-2 focus-within:ring-primary/30 transition-all">
+<button class="flex items-center justify-center w-10 h-10 text-gray-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-[15px] text-gray-700 dark:text-gray-200 placeholder:text-gray-400" placeholder="Type your message here..." type="text"/>
+<button class="flex items-center justify-center w-10 h-10 text-gray-400 hover:text-gray-600 transition-colors">
+<span class="material-symbols-outlined">mood</span>
+</button>
+<button class="flex items-center justify-center w-10 h-10 bg-success-green hover:bg-success-green/90 text-white rounded-lg transition-transform active:scale-95 shadow-lg shadow-success-green/20">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+<!-- Footer Meta -->
+<div class="flex justify-center">
+<p class="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Secure FixIT Channel</p>
+</div>
+</div>
+</div>
+<!-- Floating Trigger Button (Visual only) -->
+<div class="fixed bottom-6 right-6">
+<button class="w-14 h-14 bg-primary rounded-full flex items-center justify-center text-white shadow-xl hover:shadow-primary/40 transition-all hover:-translate-y-1">
+<span class="material-symbols-outlined text-3xl">chat_bubble</span>
+</button>
+<div class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 border-2 border-white dark:border-background-dark rounded-full flex items-center justify-center text-[10px] text-white font-bold">
+            2
+        </div>
+</div>
+</body></html>

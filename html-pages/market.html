@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FixIT Marketplace - Buy &amp; Sell Appliances</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Manrope -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#135bec",
+                "success-green": "#10b981",
+                "background-light": "#f6f6f8",
+                "background-dark": "#101622",
+              },
+              fontFamily: {
+                "display": ["Manrope", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d121b] dark:text-gray-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-white dark:bg-background-dark border-b border-solid border-[#e7ebf3] dark:border-gray-800">
+<div class="max-w-[1280px] mx-auto px-4 lg:px-10 h-16 flex items-center justify-between gap-4">
+<!-- Logo & Search Group -->
+<div class="flex items-center gap-8 flex-1">
+<div class="flex items-center gap-3 text-primary shrink-0">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined !text-[20px]">build_circle</span>
+</div>
+<h2 class="text-[#0d121b] dark:text-white text-xl font-extrabold leading-tight tracking-tight">FixIT</h2>
+</div>
+<div class="hidden md:flex flex-1 max-w-md">
+<label class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="w-full bg-[#e7ebf3] dark:bg-gray-800 border-none rounded-lg py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary text-sm placeholder:text-gray-500" placeholder="Search appliances, parts, or brands..." type="text"/>
+</label>
+</div>
+</div>
+<!-- Nav Links -->
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-sm font-semibold hover:text-primary transition-colors text-primary" href="#">Marketplace</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Services</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Scrap Value</a>
+<a class="text-sm font-semibold hover:text-primary transition-colors" href="#">Community</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-3">
+<button class="hidden sm:flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold hover:bg-blue-700 transition-all">
+<span>Sell Item</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#e7ebf3] dark:bg-gray-800 text-[#0d121b] dark:text-white hover:bg-gray-200 transition-all">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 w-10 bg-[#e7ebf3] dark:bg-gray-800 text-[#0d121b] dark:text-white hover:bg-gray-200 transition-all">
+<span class="material-symbols-outlined">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-[1280px] mx-auto py-8 px-4 lg:px-10">
+<!-- Page Header & Filters Section -->
+<div class="mb-8">
+<h1 class="text-[#0d121b] dark:text-white text-3xl font-extrabold tracking-tight mb-6">Appliance Marketplace</h1>
+<div class="flex flex-wrap items-center gap-3">
+<button class="flex h-10 items-center justify-center gap-2 rounded-lg bg-white dark:bg-gray-800 border border-[#e7ebf3] dark:border-gray-700 px-4 hover:border-primary transition-colors">
+<span class="text-sm font-medium">Category: Fridge, AC...</span>
+<span class="material-symbols-outlined !text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="flex h-10 items-center justify-center gap-2 rounded-lg bg-white dark:bg-gray-800 border border-[#e7ebf3] dark:border-gray-700 px-4 hover:border-primary transition-colors">
+<span class="text-sm font-medium">Condition: Refurbished...</span>
+<span class="material-symbols-outlined !text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="flex h-10 items-center justify-center gap-2 rounded-lg bg-white dark:bg-gray-800 border border-[#e7ebf3] dark:border-gray-700 px-4 hover:border-primary transition-colors">
+<span class="text-sm font-medium">Price Range</span>
+<span class="material-symbols-outlined !text-[18px]">keyboard_arrow_down</span>
+</button>
+<button class="flex h-10 items-center justify-center gap-2 rounded-lg bg-[#e7ebf3] dark:bg-gray-800 px-4 ml-auto">
+<span class="material-symbols-outlined !text-[18px]">tune</span>
+<span class="text-sm font-medium">All Filters</span>
+</button>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Sidebar: Scrap Value Estimates -->
+<aside class="w-full lg:w-72 flex flex-col gap-6">
+<div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-[#e7ebf3] dark:border-gray-700">
+<div class="flex items-center gap-2 text-success-green mb-4">
+<span class="material-symbols-outlined">recycling</span>
+<h3 class="text-lg font-bold">Scrap &amp; Recycle</h3>
+</div>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-6 leading-relaxed">
+                        Turn your non-functional appliances into instant cash while helping the environment.
+                    </p>
+<div class="space-y-4">
+<div class="flex flex-col gap-1 p-3 rounded-lg bg-background-light dark:bg-gray-900 border border-transparent hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="text-sm font-semibold">Refrigerator</span>
+<span class="text-primary font-bold">$45 - $120</span>
+</div>
+<span class="text-xs text-gray-400">Depending on size and condition</span>
+</div>
+<div class="flex flex-col gap-1 p-3 rounded-lg bg-background-light dark:bg-gray-900 border border-transparent hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="text-sm font-semibold">Washing Machine</span>
+<span class="text-primary font-bold">$30 - $80</span>
+</div>
+<span class="text-xs text-gray-400">Motors and metal casing value</span>
+</div>
+<div class="flex flex-col gap-1 p-3 rounded-lg bg-background-light dark:bg-gray-900 border border-transparent hover:border-primary/30 transition-all cursor-pointer">
+<div class="flex items-center justify-between">
+<span class="text-sm font-semibold">Air Conditioner</span>
+<span class="text-primary font-bold">$25 - $90</span>
+</div>
+<span class="text-xs text-gray-400">Copper and compressor value</span>
+</div>
+</div>
+<button class="w-full mt-6 flex items-center justify-center gap-2 rounded-lg h-11 bg-primary text-white text-sm font-bold hover:shadow-lg hover:shadow-primary/20 transition-all">
+<span class="material-symbols-outlined !text-[18px]">calculate</span>
+<span>Get Exact Estimate</span>
+</button>
+<div class="mt-4 flex items-center justify-center gap-2 text-[11px] text-gray-400 uppercase tracking-widest font-bold">
+<span class="material-symbols-outlined !text-[14px]">eco</span>
+                        Eco-Friendly Certified
+                    </div>
+</div>
+<!-- Ad/Promo Card -->
+<div class="bg-gradient-to-br from-primary to-blue-800 p-6 rounded-xl text-white shadow-md">
+<h4 class="font-bold text-lg mb-2">Extended Warranty</h4>
+<p class="text-white/80 text-sm mb-4">Get 12 months protection on all Certified Refurbished items.</p>
+<a class="text-xs font-bold underline underline-offset-4 hover:text-white" href="#">Learn more</a>
+</div>
+</aside>
+<!-- Product Grid -->
+<div class="flex-1">
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Product Card 1 -->
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group border border-[#e7ebf3] dark:border-gray-700">
+<div class="relative aspect-square w-full bg-[#f8f9fc] dark:bg-gray-900">
+<div class="absolute top-3 left-3 z-10">
+<span class="bg-success-green text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1 uppercase tracking-wider">
+<span class="material-symbols-outlined !text-[12px]">verified</span> FixIT Verified
+                                </span>
+</div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Sleek modern stainless steel refrigerator" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCVgKrBHoCYKkig9Y04NVhqy2Z2Vpk2q9Ry64To-UkfDVHqq4fLj05qVDvDnhqn7pL3JmdfdeyQ7MmYgGwh7m9ASyKVN0J9VuAeCqN0Dw0eR0_fbfBkXv9L-ajMD7v5TbeqZNAktC_tHdrOWRfG4hnddmAn6_78RZtidklJ7kbEBxZEDFCUtgQISvuJ4I-yshvcJr57Fxti2_zGpGpsqawe6JFrZm4UbVEAB4cMOJYV5Bt921Hcv1i31wWHf5PBm7V00GI52Q7TRQY");'></div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-[#0d121b] dark:text-white text-base line-clamp-1">Samsung Double Door Fridge</h3>
+<span class="text-primary font-extrabold text-lg">$450.00</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-[#e7ebf3] dark:bg-gray-700 text-xs px-2 py-0.5 rounded font-medium">Refurbished</span>
+<span class="text-gray-400 text-xs">•</span>
+<span class="text-gray-500 dark:text-gray-400 text-xs">A++ Efficiency</span>
+</div>
+<button class="w-full h-10 rounded-lg border border-primary text-primary hover:bg-primary hover:text-white font-bold text-sm transition-all">
+                                View Details
+                            </button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group border border-[#e7ebf3] dark:border-gray-700">
+<div class="relative aspect-square w-full bg-[#f8f9fc] dark:bg-gray-900">
+<div class="absolute top-3 left-3 z-10">
+<span class="bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1 uppercase tracking-wider">
+<span class="material-symbols-outlined !text-[12px]">award_star</span> Certified
+                                </span>
+</div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="High quality white front load washing machine" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCJQ-0FRVC8ndyGQsTCiDH4MtgQ1xuPF1ayx9Rq0yovxonyyuoEep3tRlf99OhD3CyZFlkhjREFT4PoioJAhKqDbOmzaM0liW7ejtiIL9jfV0Ztr5CsEohfAi2r2oeYc5beaeCVTNL_qAXDWZ832Qm60dtFVvyS0vuvcVPKWV68ZrTVuZsQmboG_CibArJ58kcN5MbOXz51eOmpF3UMFTUN4VJG1GKh_deOzmyc5ftaehKj5nsqpONWFUAudh9DtidEDBdcdR8YQqc");'></div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-[#0d121b] dark:text-white text-base line-clamp-1">LG Front Load Washer</h3>
+<span class="text-primary font-extrabold text-lg">$320.00</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-[#e7ebf3] dark:bg-gray-700 text-xs px-2 py-0.5 rounded font-medium">Used - Like New</span>
+<span class="text-gray-400 text-xs">•</span>
+<span class="text-gray-500 dark:text-gray-400 text-xs">Warranty Incl.</span>
+</div>
+<button class="w-full h-10 rounded-lg border border-primary text-primary hover:bg-primary hover:text-white font-bold text-sm transition-all">
+                                View Details
+                            </button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group border border-[#e7ebf3] dark:border-gray-700">
+<div class="relative aspect-square w-full bg-[#f8f9fc] dark:bg-gray-900">
+<div class="absolute top-3 left-3 z-10">
+<span class="bg-gray-600 text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1 uppercase tracking-wider">
+<span class="material-symbols-outlined !text-[12px]">build</span> For Parts
+                                </span>
+</div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Split air conditioner unit on white background" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQPkKZ6FXTBlgcNnqoiqg2Hl2BY6FIZ0q7YaQ9kWTltIVYlRzeyfauUgxgHst3h0ksBClh4RG9avy8Za0n_TXqqM42xXS-oTF6afEcIAVoGESrciFFTOtM-qW7EydHEgMjjqszIYJt-xQmpYNcofeYWWAVRNHp3meGYGPOcPP3MUHzAknHg9rtcDhfArbPQb0I6oFN3gZtOVLPU6ygdf1EFOxQttQdu8RMLcg4J1x-rIF_s7yiUNLpgp9TG-y8eH58fgDnSnil_Ho");'></div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-[#0d121b] dark:text-white text-base line-clamp-1">Carrier Split AC 1.5 Ton</h3>
+<span class="text-primary font-extrabold text-lg">$140.00</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-[#e7ebf3] dark:bg-gray-700 text-xs px-2 py-0.5 rounded font-medium">Non-Functional</span>
+<span class="text-gray-400 text-xs">•</span>
+<span class="text-gray-500 dark:text-gray-400 text-xs">Good Comp.</span>
+</div>
+<button class="w-full h-10 rounded-lg border border-primary text-primary hover:bg-primary hover:text-white font-bold text-sm transition-all">
+                                View Details
+                            </button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group border border-[#e7ebf3] dark:border-gray-700">
+<div class="relative aspect-square w-full bg-[#f8f9fc] dark:bg-gray-900">
+<div class="absolute top-3 left-3 z-10">
+<span class="bg-success-green text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1 uppercase tracking-wider">
+<span class="material-symbols-outlined !text-[12px]">verified</span> FixIT Verified
+                                </span>
+</div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Classic white kitchen refrigerator" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCGzxVG8-NJncvdtmwMVUTxSxYDG-JJefjhpYbGwQjXARM9tr-rr9qmLpIumd0NwegEId_QlPxSMqhIZkKdgvTwcmaBo7GBhKN18o8vDH8uoAN9eple0waioMmexlAer-a3-im5i-hhNkUs9gspuN7KHFSoarSqhOito29mSf5QWmFqeSjDreqcfApOMMvO4npr-FFU31KKW0l39cqaosQcx8pEzyhY-b9kVwwt4tlb-tPKHAs_GcLi8fZyOLfpO8VALOVggjWUcgc");'></div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-[#0d121b] dark:text-white text-base line-clamp-1">Whirlpool Single Door</h3>
+<span class="text-primary font-extrabold text-lg">$199.00</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-[#e7ebf3] dark:bg-gray-700 text-xs px-2 py-0.5 rounded font-medium">Used</span>
+<span class="text-gray-400 text-xs">•</span>
+<span class="text-gray-500 dark:text-gray-400 text-xs">Local Pickup</span>
+</div>
+<button class="w-full h-10 rounded-lg border border-primary text-primary hover:bg-primary hover:text-white font-bold text-sm transition-all">
+                                View Details
+                            </button>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group border border-[#e7ebf3] dark:border-gray-700">
+<div class="relative aspect-square w-full bg-[#f8f9fc] dark:bg-gray-900">
+<div class="absolute top-3 left-3 z-10">
+<span class="bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1 uppercase tracking-wider">
+<span class="material-symbols-outlined !text-[12px]">award_star</span> Certified
+                                </span>
+</div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Modern washing machine with digital display" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuABbvY8evuieDt9ZbTZsn5S-IdhSDJ12TXR3YPa_B2IjlM_dTRjtaNPhJS_2cSWTKGJvXYB9kV5c1yv8aqfIyA6wGHVnbHN0IW5ElRVzZv3gbgK-eQggfmLRaloIJNv9V_acfj7TCDVo-m7rOSC5Fhfd_wNkSWFL_2LKQNZIFcS6QgjttTn0hsa8pA2TRpJj_if84pnm7G5Qxg6sFBew6Kdp7ck58rBC8RZZnJ4firnbEiDo2LHJ-LPwlhtSdlq1QBZABT1q2l_E5Q");'></div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-[#0d121b] dark:text-white text-base line-clamp-1">Panasonic EcoWash 8kg</h3>
+<span class="text-primary font-extrabold text-lg">$285.00</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-[#e7ebf3] dark:bg-gray-700 text-xs px-2 py-0.5 rounded font-medium">Refurbished</span>
+<span class="text-gray-400 text-xs">•</span>
+<span class="text-gray-500 dark:text-gray-400 text-xs">Energy Star</span>
+</div>
+<button class="w-full h-10 rounded-lg border border-primary text-primary hover:bg-primary hover:text-white font-bold text-sm transition-all">
+                                View Details
+                            </button>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group border border-[#e7ebf3] dark:border-gray-700">
+<div class="relative aspect-square w-full bg-[#f8f9fc] dark:bg-gray-900">
+<div class="absolute top-3 left-3 z-10">
+<span class="bg-success-green text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1 uppercase tracking-wider">
+<span class="material-symbols-outlined !text-[12px]">verified</span> FixIT Verified
+                                </span>
+</div>
+<div class="w-full h-full bg-center bg-cover transition-transform duration-500 group-hover:scale-105" data-alt="Industrial style air conditioning compressor unit" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAQ6d7AWhaPbwpRpN0eqoiukjaIR_7dZ9KGrSjiOX24PhWS6W549o3zA-RtoasdHPVqPY3EeX8fK96FouhfjmZSb3KnHDnKSNkiuN2mA3IvtlN3WjKDi2bBwzWbYmiAvFmbCGXJ4chz-BYGyVyR773rcO1L1tbH4n4K6cLLlHxK-_OJ0crYt6Oxopl6hXWHMcwUM0UM2UdELO1hnzW-kaXFn_Dv-xKmwenJS_KeF7MveImV06BBs_Hn74fYTt6des58b8AeBqDe5ng");'></div>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-[#0d121b] dark:text-white text-base line-clamp-1">Daikin Inverter AC 2.0 Ton</h3>
+<span class="text-primary font-extrabold text-lg">$310.00</span>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="bg-[#e7ebf3] dark:bg-gray-700 text-xs px-2 py-0.5 rounded font-medium">Refurbished</span>
+<span class="text-gray-400 text-xs">•</span>
+<span class="text-gray-500 dark:text-gray-400 text-xs">Verified History</span>
+</div>
+<button class="w-full h-10 rounded-lg border border-primary text-primary hover:bg-primary hover:text-white font-bold text-sm transition-all">
+                                View Details
+                            </button>
+</div>
+</div>
+</div>
+<!-- Load More / Pagination -->
+<div class="mt-12 flex justify-center">
+<button class="flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-white dark:bg-gray-800 border border-[#e7ebf3] dark:border-gray-700 font-bold hover:bg-[#e7ebf3] transition-all">
+<span>Show More Listings</span>
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Summary -->
+<footer class="bg-white dark:bg-background-dark border-t border-[#e7ebf3] dark:border-gray-800 py-10 mt-12">
+<div class="max-w-[1280px] mx-auto px-4 lg:px-10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-3 text-primary/60">
+<span class="material-symbols-outlined !text-[24px]">eco</span>
+<p class="text-sm font-medium">FixIT has helped recycle over 250,000 appliances since 2021.</p>
+</div>
+<div class="flex gap-6 text-xs font-bold text-gray-400 uppercase tracking-widest">
+<a class="hover:text-primary transition-colors" href="#">Safety Tips</a>
+<a class="hover:text-primary transition-colors" href="#">Seller Guide</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</body></html>
